@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Emotion Lens: private emotion detection in your browser</title>
+    <meta name="description" content="Detect emotions in English text. The AI model runs in your browser, so your text never leaves your device." />
+    <meta property="og:title" content="Emotion Lens" />
+    <meta property="og:description" content="Private emotion detection that runs entirely in your browser." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Emotion Lens</h1>
+        <p>See the emotions in English text. The model runs in your browser, so your text never leaves this device.</p>
+      </header>
+
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" aria-controls="panel-text">Text</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="panel-csv">CSV batch</button>
+      </div>
+
+      <div id="loading" class="card" role="status" hidden>
+        <p id="progress-label">Loading model…</p>
+        <progress id="progress" max="1" value="0"></progress>
+      </div>
+      <p id="error" class="card error" role="alert" hidden></p>
+
+      <section id="panel-text" role="tabpanel">
+        <div class="card">
+          <label for="input">Your text</label>
+          <textarea id="input" rows="5" placeholder="How was your day?"></textarea>
+          <div class="row">
+            <button type="button" id="analyze" class="primary" data-lock>Analyze</button>
+            <span class="hint">Ctrl + Enter</span>
+            <span id="count" class="hint end"></span>
+          </div>
+          <div id="examples" class="row"></div>
+        </div>
+
+        <div id="result" class="card" aria-live="polite" hidden>
+          <h2 id="headline"></h2>
+          <ul id="bars" class="bars"></ul>
+          <div id="breakdown">
+            <h3>Sentence by sentence</h3>
+            <ol id="sentences"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-csv" role="tabpanel" hidden>
+        <div class="card">
+          <label for="file">CSV file with a header row, up to 500 rows</label>
+          <input type="file" id="file" accept=".csv,text/csv" data-lock />
+          <div id="batch-setup" hidden>
+            <p id="file-info" class="hint"></p>
+            <div class="row">
+              <label for="column">Text column</label>
+              <select id="column" data-lock></select>
+              <button type="button" id="run-batch" class="primary" data-lock>Analyze rows</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="batch-result" class="card" hidden>
+          <p id="batch-status" role="status"></p>
+          <div class="row">
+            <button type="button" id="cancel">Stop</button>
+            <button type="button" id="download" class="primary">Download results CSV</button>
+          </div>
+          <ul id="summary" class="bars"></ul>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Text</th><th>Emotion</th><th>Score</th></tr>
+              </thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          Scores are a model’s estimate, not a reading of how someone feels. English only; sarcasm and mixed
+          feelings are often missed.
+        </p>
+        <p>
+          Model:
+          <a href="https://huggingface.co/j-hartmann/emotion-english-distilroberta-base" rel="noopener">Emotion English DistilRoBERTa</a>
+          by Jochen Hartmann ·
+          <a href="https://github.com/akx-vishnu/emotion-lens" rel="noopener">Source code</a>
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
