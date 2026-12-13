@@ -4,7 +4,7 @@
 
 Detect emotions in English text, privately in your browser. No server, no API key, no cost per request.
 
-**Live demo:** https://emotion-lens.vercel.app
+**Live demo:** https://emotion-lens-kohl.vercel.app
 
 ![Emotion Lens showing scores for a piece of text](docs/screenshot.jpg)
 
