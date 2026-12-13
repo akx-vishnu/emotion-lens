@@ -5,18 +5,35 @@
   "description": "Detect emotions in English text, privately in your browser.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "lint": "oxlint src tests"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2"
   },
   "devDependencies": {
+    "oxlint": "^1.97.0",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
-  }
+  },
+  "homepage": "https://emotion-lens-akshaj.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akx-vishnu/emotion-lens.git"
+  },
+  "keywords": [
+    "emotion-detection",
+    "nlp",
+    "transformers-js",
+    "sentiment-analysis",
+    "web-worker",
+    "privacy"
+  ]
 }

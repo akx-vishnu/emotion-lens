@@ -4,7 +4,7 @@
 
 **What does your text _feel_ like?** Emotion detection that runs entirely in your browser.
 
-[![Live demo](https://img.shields.io/badge/Live_demo-open-4f46e5)](https://emotion-lens-kohl.vercel.app)
+[![Live demo](https://img.shields.io/badge/Live_demo-open-4f46e5)](https://emotion-lens-akshaj.vercel.app)
 [![CI](https://github.com/akx-vishnu/emotion-lens/actions/workflows/ci.yml/badge.svg)](https://github.com/akx-vishnu/emotion-lens/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
@@ -59,7 +59,7 @@ Text up to 1,000 characters is scored as a whole. Longer text is the length-weig
 
 ## Tech stack
 
-Vanilla JavaScript · Vite · Transformers.js (ONNX Runtime WebAssembly) · Vitest · GitHub Actions · Vercel
+Vanilla JavaScript · Vite · Transformers.js (ONNX Runtime WebAssembly) · Vitest · oxlint · GitHub Actions · Vercel
 
 ## Run locally
 
@@ -75,6 +75,7 @@ npm run dev
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Development server |
+| `npm run lint` | Lint with oxlint |
 | `npm test` | Unit tests with a fake classifier (no model download) |
 | `npm run build` | Static site in `dist/` |
 | `npm run preview` | Serve the build with the production security headers |
@@ -119,5 +120,5 @@ environment variables are needed.
 The code is [MIT licensed](LICENSE). The model is by Jochen Hartmann ("Emotion English DistilRoBERTa-base", 2022) and
 is not covered by this license; its model card states no license, so check with the author before commercial use.
 
-Built by Akshaj V Nair. It began as the final project of IBM's AI application development course, which used Flask and a
+Built by [Akshaj V Nair](https://akshajvnair-dev.vercel.app). It began as the final project of IBM's AI application development course, which used Flask and a
 Watson NLP endpoint.
