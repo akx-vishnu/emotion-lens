@@ -12,7 +12,7 @@ No server · No API key · No sign-up · Your text never leaves your device
 
 </div>
 
-![Text analysis with an emotion summary, score bars and a sentence breakdown](docs/analyze-dark.png)
+![Text analysis with an emotion summary, score bars and a sentence breakdown](docs/screenshot.png)
 
 ## Features
 
