@@ -52,6 +52,22 @@ export function weightedAverage(items) {
   return average;
 }
 
+export function ranked(scores) {
+  return Object.entries(scores).sort((a, b) => b[1] - a[1]);
+}
+
+/** Plain-language read of how clear the leading emotion is. */
+export function confidenceNote(scores) {
+  const [[, first], [second, runnerUp]] = ranked(scores);
+  if (first - runnerUp < 0.15) return `Mixed: ${second} is close behind.`;
+  return first >= 0.75 ? 'A clear signal.' : `Leaning, with some ${second}.`;
+}
+
+export function summaryText({ scores, top }) {
+  const lines = ranked(scores).map(([label, score]) => `${label}: ${(score * 100).toFixed(1)}%`);
+  return [`Main emotion: ${top}`, ...lines].join('\n');
+}
+
 /**
  * classify(texts) resolves to one {label: score} object per text.
  * Short text is scored whole; longer text is the length-weighted average of its sentences.

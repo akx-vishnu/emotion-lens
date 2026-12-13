@@ -5,54 +5,98 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Emotion Lens: private emotion detection in your browser</title>
     <meta name="description" content="Detect emotions in English text. The AI model runs in your browser, so your text never leaves your device." />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content="Emotion Lens" />
     <meta property="og:description" content="Private emotion detection that runs entirely in your browser." />
+    <meta property="og:url" content="https://emotion-lens-kohl.vercel.app" />
+    <meta property="og:image" content="https://emotion-lens-kohl.vercel.app/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <main>
-      <header>
-        <h1>Emotion Lens</h1>
-        <p>See the emotions in English text. The model runs in your browser, so your text never leaves this device.</p>
-      </header>
+    <header class="top">
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26" />Emotion Lens</a>
+      <nav>
+        <a href="#how">How it works</a>
+        <a href="https://github.com/akx-vishnu/emotion-lens" rel="noopener">GitHub</a>
+        <button type="button" id="theme" class="ghost">Theme</button>
+      </nav>
+    </header>
 
-      <div class="tabs" role="tablist">
-        <button type="button" role="tab" aria-selected="true" aria-controls="panel-text">Text</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="panel-csv">CSV batch</button>
+    <main>
+      <section class="hero">
+        <h1>What does your text <em>feel</em> like?</h1>
+        <p>Seven emotions, scored sentence by sentence, by an AI model that runs on your own device.</p>
+        <ul class="pills">
+          <li>🔒 Text never leaves your browser</li>
+          <li>✨ Free, no sign-up</li>
+          <li id="model-pill">⚡ Runs on your device</li>
+        </ul>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="Mode">
+        <button type="button" role="tab" id="tab-text" aria-selected="true" aria-controls="panel-text">Analyze text</button>
+        <button type="button" role="tab" id="tab-csv" aria-selected="false" aria-controls="panel-csv" tabindex="-1">Batch CSV</button>
       </div>
 
       <div id="loading" class="card" role="status" hidden>
-        <p id="progress-label">Loading model…</p>
-        <progress id="progress" max="1" value="0"></progress>
+        <p id="progress-label">Loading the model…</p>
+        <progress id="progress" max="1"></progress>
       </div>
       <p id="error" class="card error" role="alert" hidden></p>
 
-      <section id="panel-text" role="tabpanel">
-        <div class="card">
+      <section id="panel-text" class="workspace" role="tabpanel" aria-labelledby="tab-text">
+        <div class="card composer">
           <label for="input">Your text</label>
-          <textarea id="input" rows="5" placeholder="How was your day?"></textarea>
+          <textarea id="input" rows="9" placeholder="Paste a review, a message or a journal entry…"></textarea>
           <div class="row">
             <button type="button" id="analyze" class="primary" data-lock>Analyze</button>
-            <span class="hint">Ctrl + Enter</span>
+            <button type="button" id="clear" class="ghost" data-lock>Clear</button>
             <span id="count" class="hint end"></span>
           </div>
+          <p class="hint">Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to analyze. Or try one:</p>
           <div id="examples" class="row"></div>
         </div>
 
-        <div id="result" class="card" aria-live="polite" hidden>
-          <h2 id="headline"></h2>
-          <ul id="bars" class="bars"></ul>
-          <div id="breakdown">
-            <h3>Sentence by sentence</h3>
-            <ol id="sentences"></ol>
+        <div class="card results" aria-live="polite">
+          <div id="empty" class="empty">
+            <span aria-hidden="true">🔍</span>
+            <p>Your results will appear here.</p>
+          </div>
+
+          <div id="result" hidden>
+            <div id="mood">
+              <span id="mood-emoji" aria-hidden="true"></span>
+              <div>
+                <h2 id="headline"></h2>
+                <p id="mood-note"></p>
+              </div>
+            </div>
+            <div id="mix" class="mix" aria-hidden="true"></div>
+            <ul id="bars" class="bars"></ul>
+            <div id="breakdown">
+              <h3>Sentence by sentence</h3>
+              <ol id="sentences"></ol>
+            </div>
+            <div class="row">
+              <button type="button" id="copy">Copy summary</button>
+              <button type="button" id="save-json">Download JSON</button>
+              <span id="copied" class="hint" role="status"></span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="panel-csv" role="tabpanel" hidden>
+      <section id="panel-csv" role="tabpanel" aria-labelledby="tab-csv" hidden>
         <div class="card">
-          <label for="file">CSV file with a header row, up to 500 rows</label>
-          <input type="file" id="file" accept=".csv,text/csv" data-lock />
+          <label id="drop" class="drop" for="file">
+            <strong>Drop a CSV here or click to choose</strong>
+            <span class="hint">Header row required · up to 500 rows · 2 MB max</span>
+            <input type="file" id="file" class="visually-hidden" accept=".csv,text/csv" data-lock />
+          </label>
+          <div class="row">
+            <button type="button" id="sample" class="ghost" data-lock>Use sample data</button>
+          </div>
           <div id="batch-setup" hidden>
             <p id="file-info" class="hint"></p>
             <div class="row">
@@ -65,11 +109,14 @@
 
         <div id="batch-result" class="card" hidden>
           <p id="batch-status" role="status"></p>
+          <progress id="batch-progress" max="1" value="0"></progress>
+          <div id="summary-mix" class="mix" aria-hidden="true"></div>
           <div class="row">
+            <label for="filter">Show</label>
+            <select id="filter"></select>
             <button type="button" id="cancel">Stop</button>
-            <button type="button" id="download" class="primary">Download results CSV</button>
+            <button type="button" id="download" class="primary end">Download results CSV</button>
           </div>
-          <ul id="summary" class="bars"></ul>
           <div class="table-wrap">
             <table>
               <thead>
@@ -81,19 +128,35 @@
         </div>
       </section>
 
-      <footer>
-        <p>
-          Scores are a model’s estimate, not a reading of how someone feels. English only; sarcasm and mixed
-          feelings are often missed.
-        </p>
-        <p>
-          Model:
-          <a href="https://huggingface.co/j-hartmann/emotion-english-distilroberta-base" rel="noopener">Emotion English DistilRoBERTa</a>
-          by Jochen Hartmann ·
-          <a href="https://github.com/akx-vishnu/emotion-lens" rel="noopener">Source code</a>
-        </p>
-      </footer>
+      <section id="how" class="how">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><strong>Load once</strong><span>Your first analysis downloads an 83 MB model. Your browser caches it.</span></li>
+          <li><strong>Run locally</strong><span>A background worker scores your text on your own processor.</span></li>
+          <li><strong>Read the mix</strong><span>See the leading emotion, the full spread and each sentence.</span></li>
+        </ol>
+        <details>
+          <summary>Is my text stored or sent anywhere?</summary>
+          <p>No. Analysis happens in this tab and nothing is saved. Only the model and its runtime files are downloaded.</p>
+        </details>
+        <details>
+          <summary>How accurate is it?</summary>
+          <p>Treat scores as estimates. Sarcasm, negation and mixed feelings are often misread, and only English is supported.</p>
+        </details>
+        <details>
+          <summary>Why is the first run slow?</summary>
+          <p>The model has to download. Later visits load it from your browser's cache.</p>
+        </details>
+      </section>
     </main>
+
+    <footer>
+      <p>
+        Model:
+        <a href="https://huggingface.co/j-hartmann/emotion-english-distilroberta-base" rel="noopener">Emotion English DistilRoBERTa</a>
+        by Jochen Hartmann. Built by Akshaj V Nair.
+      </p>
+    </footer>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

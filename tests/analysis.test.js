@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { analyzeText, splitSentences, weightedAverage, topEmotion } from '../src/analysis.js';
+import { analyzeText, splitSentences, weightedAverage, topEmotion, confidenceNote, summaryText } from '../src/analysis.js';
 import { parseCSV, toCSV, guessTextColumn } from '../src/csv.js';
 
 // Stands in for the model: "happy" scores as joy, everything else as sadness.
@@ -51,6 +51,20 @@ describe('helpers', () => {
     ]);
     expect(average).toEqual({ joy: 0.75, fear: 0.25 });
     expect(topEmotion(average)).toBe('joy');
+  });
+});
+
+describe('result wording', () => {
+  it('describes how clear the top emotion is', () => {
+    expect(confidenceNote({ joy: 0.5, fear: 0.45 })).toBe('Mixed: fear is close behind.');
+    expect(confidenceNote({ joy: 0.9, fear: 0.1 })).toBe('A clear signal.');
+    expect(confidenceNote({ joy: 0.6, fear: 0.2 })).toBe('Leaning, with some fear.');
+  });
+
+  it('builds a copyable summary, highest first', () => {
+    expect(summaryText({ top: 'joy', scores: { fear: 0.1, joy: 0.9 } })).toBe(
+      'Main emotion: joy\njoy: 90.0%\nfear: 10.0%',
+    );
   });
 });
 
