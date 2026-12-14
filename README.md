@@ -120,5 +120,7 @@ environment variables are needed.
 The code is [MIT licensed](LICENSE). The model is by Jochen Hartmann ("Emotion English DistilRoBERTa-base", 2022) and
 is not covered by this license; its model card states no license, so check with the author before commercial use.
 
-Built by [Akshaj V Nair](https://akshajvnair-dev.vercel.app). It began as the final project of IBM's AI application development course, which used Flask and a
+Built by [Akshaj V Nair](https://akshajvnair.vercel.app). It began as the final project of IBM's AI application development course, which used Flask and a
+
+[![GitHub: akx-vishnu](https://img.shields.io/badge/GitHub-akx--vishnu-181717?logo=github)](https://github.com/akx-vishnu)
 Watson NLP endpoint.
