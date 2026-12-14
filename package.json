@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Detect emotions in English text, privately in your browser.",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "type": "module",
   "engines": {
     "node": ">=20"

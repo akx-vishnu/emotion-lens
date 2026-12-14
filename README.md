@@ -6,7 +6,6 @@
 
 [![Live demo](https://img.shields.io/badge/Live_demo-open-4f46e5)](https://emotion-lens-akshaj.vercel.app)
 [![CI](https://github.com/akx-vishnu/emotion-lens/actions/workflows/ci.yml/badge.svg)](https://github.com/akx-vishnu/emotion-lens/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 No server · No API key · No sign-up · Your text never leaves your device
 
@@ -115,10 +114,10 @@ environment variables are needed.
 - Scores are estimates and should not be used to make decisions about people.
 - The first visit is slow on a slow connection, and older phones may struggle.
 
-## Credits and license
+## Credits
 
-The code is [MIT licensed](LICENSE). The model is by Jochen Hartmann ("Emotion English DistilRoBERTa-base", 2022) and
-is not covered by this license; its model card states no license, so check with the author before commercial use.
+The model is by Jochen Hartmann ("Emotion English DistilRoBERTa-base", 2022) and
+has no license stated on its model card, so check with the author before commercial use.
 
 Built by [Akshaj V Nair](https://akshajvnair.vercel.app). It began as the final project of IBM's AI application development course, which used Flask and a
 
